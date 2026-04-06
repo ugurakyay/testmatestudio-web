@@ -20,7 +20,7 @@ export default function Hero() {
         </h1>
 
         <p className="text-lg md:text-xl text-white/50 max-w-2xl mx-auto mb-10 leading-relaxed animate-fade-up animate-delay-100">
-          UI değiştiğinde Playwright locator'larınız kırılmaz. AI_Test_Stabiliser
+          UI değiştiğinde Playwright locator'larınız kırılmaz. Test Stabiliser
           broken selector'ları gerçek zamanlı tespit eder, onarır ve raporlar.
         </p>
 

@@ -6,9 +6,12 @@ Next.js 14 + Tailwind CSS ile yazılmış landing page.
 
 ```bash
 npm install
+cp .env.example .env.local
 npm run dev
 # → http://localhost:3000
 ```
+
+`.env.local` içinde `NEXT_PUBLIC_SUPABASE_URL` ve `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` değerlerini doldurun.
 
 ## Deploy (Vercel — Önerilen)
 
@@ -63,7 +66,7 @@ components/
 
 ## Sonraki adımlar
 
-- [ ] Login/Signup formlarını Cloud API'ye bağlayın
+- [x] Login/Signup formlarını Supabase Auth'a bağlayın
 - [ ] Stripe entegrasyonu ekleyin (pricing butonları)
 - [ ] Dashboard sayfasını Cloud reposundan taşıyın
 - [ ] `/docs` sayfası ekleyin

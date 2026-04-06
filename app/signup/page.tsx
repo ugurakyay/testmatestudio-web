@@ -1,6 +1,49 @@
+ 'use client'
+
+import { FormEvent, useState } from 'react'
 import Link from 'next/link'
+import { supabase } from '@/lib/supabaseClient'
 
 export default function Signup() {
+  const [firstName, setFirstName] = useState('')
+  const [lastName, setLastName] = useState('')
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [message, setMessage] = useState<string | null>(null)
+  const [error, setError] = useState<string | null>(null)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+
+  async function handleSignup(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setMessage(null)
+    setError(null)
+    setIsSubmitting(true)
+
+    const { error: signupError } = await supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        data: {
+          first_name: firstName,
+          last_name: lastName,
+        },
+      },
+    })
+
+    if (signupError) {
+      setError(signupError.message)
+      setIsSubmitting(false)
+      return
+    }
+
+    setMessage('Hesabın oluşturuldu. Email doğrulaması açıksa lütfen gelen maili onayla.')
+    setFirstName('')
+    setLastName('')
+    setEmail('')
+    setPassword('')
+    setIsSubmitting(false)
+  }
+
   return (
     <div className="min-h-screen flex items-center justify-center px-6 grid-bg">
       <div className="w-full max-w-sm">
@@ -17,13 +60,16 @@ export default function Signup() {
           <p className="text-white/40 text-sm">Kredi kartı gerekmez</p>
         </div>
 
-        <div className="rounded-2xl border border-white/8 bg-white/[0.03] p-7 space-y-4">
+        <form onSubmit={handleSignup} className="rounded-2xl border border-white/8 bg-white/[0.03] p-7 space-y-4">
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="block text-sm text-white/60 mb-1.5">Ad</label>
               <input
                 type="text"
-                placeholder="Ugur"
+                placeholder="Ad"
+                value={firstName}
+                onChange={(event) => setFirstName(event.target.value)}
+                required
                 className="w-full bg-white/[0.05] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/20 focus:outline-none focus:border-brand-400/60 transition-colors"
               />
             </div>
@@ -31,7 +77,10 @@ export default function Signup() {
               <label className="block text-sm text-white/60 mb-1.5">Soyad</label>
               <input
                 type="text"
-                placeholder="Akyay"
+                placeholder="Soyad"
+                value={lastName}
+                onChange={(event) => setLastName(event.target.value)}
+                required
                 className="w-full bg-white/[0.05] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/20 focus:outline-none focus:border-brand-400/60 transition-colors"
               />
             </div>
@@ -40,7 +89,10 @@ export default function Signup() {
             <label className="block text-sm text-white/60 mb-1.5">Email</label>
             <input
               type="email"
-              placeholder="siz@sirket.com"
+              placeholder="ad.soyad@sirket.com"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              required
               className="w-full bg-white/[0.05] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/20 focus:outline-none focus:border-brand-400/60 transition-colors"
             />
           </div>
@@ -49,10 +101,20 @@ export default function Signup() {
             <input
               type="password"
               placeholder="••••••••"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              minLength={6}
+              required
               className="w-full bg-white/[0.05] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/20 focus:outline-none focus:border-brand-400/60 transition-colors"
             />
           </div>
-          <button className="w-full bg-brand-400 hover:bg-brand-600 text-white py-3 rounded-xl font-semibold text-sm transition-colors">
+          {error && <p className="text-sm text-red-400">{error}</p>}
+          {message && <p className="text-sm text-brand-300">{message}</p>}
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className="w-full bg-brand-400 hover:bg-brand-600 disabled:opacity-60 disabled:cursor-not-allowed text-white py-3 rounded-xl font-semibold text-sm transition-colors"
+          >
             Hesap oluştur
           </button>
           <p className="text-center text-sm text-white/30">
@@ -61,7 +123,7 @@ export default function Signup() {
               Giriş yapın
             </Link>
           </p>
-        </div>
+        </form>
       </div>
     </div>
   )

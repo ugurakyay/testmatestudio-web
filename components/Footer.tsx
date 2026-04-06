@@ -21,7 +21,7 @@ export default function Footer() {
                 Ücretsiz başla →
               </Link>
               <a
-                href="https://github.com/ugurakyay/AI_Test_Stabiliser"
+                href="https://github.com/ugurakyay/Test-Stabiliser"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="border border-white/10 hover:border-white/20 text-white/60 hover:text-white px-8 py-3.5 rounded-xl font-medium transition-all flex items-center gap-2 justify-center"
