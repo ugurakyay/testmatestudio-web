@@ -2,9 +2,11 @@
 
 import { FormEvent, useState } from 'react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabaseClient'
 
 export default function Login() {
+  const router = useRouter()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState<string | null>(null)
@@ -27,7 +29,8 @@ export default function Login() {
     }
 
     setIsSubmitting(false)
-    window.location.href = '/'
+    router.push('/')
+    router.refresh()
   }
 
   return (

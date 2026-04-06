@@ -1,9 +1,38 @@
 'use client'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import { User } from '@supabase/supabase-js'
+import { supabase } from '@/lib/supabaseClient'
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
+  const [user, setUser] = useState<User | null>(null)
+  const [isSigningOut, setIsSigningOut] = useState(false)
+
+  useEffect(() => {
+    const loadUser = async () => {
+      const { data } = await supabase.auth.getUser()
+      setUser(data.user ?? null)
+    }
+
+    loadUser()
+
+    const { data: authListener } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user ?? null)
+    })
+
+    return () => {
+      authListener.subscription.unsubscribe()
+    }
+  }, [])
+
+  const handleSignOut = async () => {
+    setIsSigningOut(true)
+    await supabase.auth.signOut()
+    setUser(null)
+    setOpen(false)
+    setIsSigningOut(false)
+  }
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 border-b border-white/5 bg-[#0A0F0D]/80 backdrop-blur-md">
@@ -30,18 +59,33 @@ export default function Navbar() {
 
         {/* CTA buttons */}
         <div className="hidden md:flex items-center gap-3">
-          <Link
-            href="/login"
-            className="text-sm text-white/60 hover:text-white transition-colors px-4 py-2"
-          >
-            Giriş yap
-          </Link>
-          <Link
-            href="/signup"
-            className="text-sm bg-brand-400 hover:bg-brand-600 text-white px-4 py-2 rounded-lg transition-colors font-medium"
-          >
-            Ücretsiz başla
-          </Link>
+          {user ? (
+            <>
+              <span className="text-xs text-white/50 max-w-[180px] truncate">{user.email}</span>
+              <button
+                onClick={handleSignOut}
+                disabled={isSigningOut}
+                className="text-sm border border-white/15 hover:border-white/30 text-white/80 px-4 py-2 rounded-lg transition-colors disabled:opacity-60"
+              >
+                Çıkış yap
+              </button>
+            </>
+          ) : (
+            <>
+              <Link
+                href="/login"
+                className="text-sm text-white/60 hover:text-white transition-colors px-4 py-2"
+              >
+                Giriş yap
+              </Link>
+              <Link
+                href="/signup"
+                className="text-sm bg-brand-400 hover:bg-brand-600 text-white px-4 py-2 rounded-lg transition-colors font-medium"
+              >
+                Ücretsiz başla
+              </Link>
+            </>
+          )}
         </div>
 
         {/* Mobile menu button */}
@@ -67,8 +111,23 @@ export default function Navbar() {
           <Link href="#pricing" className="text-sm text-white/60" onClick={() => setOpen(false)}>Fiyatlar</Link>
           <Link href="#docs" className="text-sm text-white/60" onClick={() => setOpen(false)}>Dökümanlar</Link>
           <hr className="border-white/10"/>
-          <Link href="/login" className="text-sm text-white/60">Giriş yap</Link>
-          <Link href="/signup" className="text-sm bg-brand-400 text-white px-4 py-2 rounded-lg text-center font-medium">Ücretsiz başla</Link>
+          {user ? (
+            <>
+              <p className="text-xs text-white/50">{user.email}</p>
+              <button
+                onClick={handleSignOut}
+                disabled={isSigningOut}
+                className="text-sm border border-white/15 text-white px-4 py-2 rounded-lg text-center font-medium disabled:opacity-60"
+              >
+                Çıkış yap
+              </button>
+            </>
+          ) : (
+            <>
+              <Link href="/login" className="text-sm text-white/60" onClick={() => setOpen(false)}>Giriş yap</Link>
+              <Link href="/signup" className="text-sm bg-brand-400 text-white px-4 py-2 rounded-lg text-center font-medium" onClick={() => setOpen(false)}>Ücretsiz başla</Link>
+            </>
+          )}
         </div>
       )}
     </nav>
