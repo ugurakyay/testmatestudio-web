@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-syne: 'Syne', sans-serif;
+  --font-jetbrains: 'JetBrains Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #0A0F0D;
+  color: #F0F4F2;
+  font-family: var(--font-syne);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Animated gradient border */
+.gradient-border {
+  position: relative;
+  background: linear-gradient(#0A0F0D, #0A0F0D) padding-box,
+              linear-gradient(135deg, #1D9E75, #0F6E56, #1D9E75) border-box;
+  border: 1px solid transparent;
+}
+
+/* Code highlight */
+.code-green { color: #1D9E75; }
+.code-gray  { color: #6B7280; }
+.code-white { color: #F0F4F2; }
+
+/* Subtle grid background */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(29, 158, 117, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29, 158, 117, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@layer utilities {
+  .animate-delay-100 { animation-delay: 100ms; }
+  .animate-delay-200 { animation-delay: 200ms; }
+  .animate-delay-300 { animation-delay: 300ms; }
+  .animate-delay-400 { animation-delay: 400ms; }
+  .opacity-0-init    { opacity: 0; }
+}
